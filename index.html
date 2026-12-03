@@ -158,7 +158,7 @@ details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;alig
     <li>Docentes para el 50 % del art. 53 inc. a): profesores y auxiliares electos; rector/a y decanos/as se computan como docentes en la «lectura aplicada». El CS vigente sólo cumple el 50 % con esa lectura (29/45), así que es la que el Ministerio viene aceptando; la «lectura estricta» se muestra como margen de seguridad.</li>
     <li>«Otros sin calidad docente universitaria» representa, por ejemplo, docentes de los colegios preuniversitarios: la Res. ME 419/2014 observó la reforma de 2013 porque «los docentes preuniversitarios no integran el claustro docente universitario». Se cuentan en el total, nunca como docentes.</li>
     <li>Peso en la elección de rector/a ≈ participación del claustro en la Asamblea (art. 21). El ponderador nodocente por unidad académica sigue la fórmula del Documento Base, con el Rectorado como sección electoral adicional (como en la presentación del reglamento de 2013): bancas en el CD + bancas en el CS ÷ (facultades + 1). Verificar contra la Ord. 64/2018-CS antes de citarlo.</li>
-    <li>Los escenarios «Ord. 1/2014», «2013 depurada» y «2013 depurada y blindada» parten del Anexo I de la Ordenanza 1/2014-AU. En el CD, la ordenanza agrupa titulares, asociados y adjuntos en 6 bancas; el simulador las carga en la primera fila.</li>
+    <li>Los escenarios «Ord. 1/2014» y «2013 depurada» parten del Anexo I de la Ordenanza 1/2014-AU. En el CD, la ordenanza agrupa titulares, asociados y adjuntos en 6 bancas; el simulador las carga en la primera fila.</li>
   </ul>
 </div></footer>
 
@@ -171,13 +171,9 @@ const CDF=[['tit','Prof. titulares y asociados',0,12,'prof'],['adj','Prof. adjun
 const BASE={cs:{N:12,ua:0,prof:1,est:1,aux:4,egr:3,paa:1,otr:0},cd:{tit:4,adj:2,aux:1,est:3,egr:2,paa:1,otr:0}};
 const P=[
  ['vigente','Vigente',BASE,'Estatuto actual: 1 banca nodocente sobre 45 en el CS y 1 sobre 14 en cada CD.'],
- ['documento-base','Documento Base (corregido)',{cs:{...BASE.cs,egr:1,paa:3},cd:{...BASE.cd,egr:1,paa:2}},'Lo que propone el Documento Base, con la aritmética corregida: en el CS 2 bancas pasan de egresados a nodocentes (el total sigue en 45, no 41); en el CD 1 banca de egresados pasa a nodocentes (el total sigue en 14). Supuesto: el CD propuesto conserva los 6 profesores y 1 auxiliar.'],
- ['ampliacion','Ampliación sin pérdidas',{cs:{...BASE.cs,paa:3},cd:{...BASE.cd,paa:2}},'Nadie pierde bancas: se agregan 2 nodocentes al CS (47) y 1 a cada CD (15). Cumple el 50 % del CD sólo si el decano/a cuenta como docente.'],
- ['mixta','Mixta',{cs:{...BASE.cs,egr:2,paa:4},cd:{...BASE.cd,egr:1,paa:2}},'CS: +3 nodocentes, −1 egresado (47 bancas, 8,5 %: por encima del promedio de las UUNN). CD: permuta de 1 banca de egresados por 1 nodocente.'],
  ['coalicion','Coalición con auxiliares',{cs:{...BASE.cs,aux:6,paa:3},cd:{...BASE.cd,aux:2,paa:2}},'Crece la representación de dos claustros subrepresentados a la vez: +2 auxiliares y +2 nodocentes en el CS, +1 y +1 en cada CD. El CD cumple el 50 % aun en la lectura estricta.'],
  ['ord-1-2014','Ord. 1/2014 (observada)',{cs:{N:11,ua:2,prof:1,est:1,aux:5,egr:4,paa:3,otr:2},cd:{tit:6,adj:0,aux:3,est:5,egr:2,paa:2,otr:0}},'Texto aprobado por la Asamblea (Ord. 1/2014-AU, sesiones del 28/11 y 3/12/2013), con la estructura de entonces: 11 facultades + ICB y Balseiro. CS: 3 nodocentes, 5 auxiliares, 4 egresados y 2 profesores secundarios (52 bancas). CD: 6 profesores (titulares, asociados y adjuntos), 3 auxiliares, 5 estudiantes, 2 egresados, 2 nodocentes (19). Las facultades con escuela primaria sumaban 1 representante «como parte del claustro docente»: probalo con +1 en «Otros» del CD. La Res. ME 419/2014 observó los arts. 14 y 29 enteros.'],
  ['2013-depurada','2013 depurada',{cs:{...BASE.cs,aux:5,egr:4,paa:3},cd:{tit:4,adj:2,aux:3,est:5,egr:2,paa:2,otr:0}},'Lo que la Asamblea ya votó por dos tercios en 2013, sin los representantes preuniversitarios y con la estructura actual. Nadie pierde bancas. Ojo: el CD (19) sólo llega al 50 % si el decano/a cuenta como docente.'],
- ['2013-blindada','2013 depurada y blindada',{cs:{...BASE.cs,aux:5,egr:4,paa:3},cd:{tit:4,adj:3,aux:3,est:5,egr:2,paa:2,otr:0}},'Igual que la depurada, más 1 profesor adjunto en cada CD (20 bancas): cumple el 50 % también en la lectura estricta (10/20).']
 ];
 let S=JSON.parse(JSON.stringify(BASE)),auth=true,cur='vigente';
 const $=id=>document.getElementById(id);
