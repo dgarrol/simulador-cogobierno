@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulador de cogobierno UNCuyo</title>
+<meta name="author" content="Daniel Garro López">
+<meta name="description" content="Simulador de la composición del Consejo Superior, los Consejos Directivos y la Asamblea Universitaria de la UNCuyo. Comunidad Nodocente UNCuyo.">
+<link rel="icon" href="logo-comunidad-nodocente.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -31,6 +34,13 @@ button{font:inherit;color:inherit}
 .chip{min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--bg);border-radius:22px;cursor:pointer;font-size:15px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip:focus-visible,.st button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--c-prof);outline-offset:2px}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(16px,3vw,40px);align-items:start}
+.logo{display:block;width:120px;height:120px;border-radius:14px;background:#fff;padding:6px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.credit{margin:10px 0 0;font-size:15px}
+.credit a{color:inherit}
+.chip:disabled,.st button:disabled{opacity:.35;cursor:not-allowed}
+.lock{font-size:14px;color:var(--mute);margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(max-width:600px){.hd{grid-template-columns:minmax(0,1fr)}.hd .logo{order:-1;width:88px;height:88px}}
 .pnote{margin:14px 0 0;color:var(--mute);font-size:15px;max-width:80ch}
 .grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:22px;align-items:start}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -85,8 +95,11 @@ details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;alig
 </head>
 <body>
 <header class="band"><div class="wrap">
+  <div class="hd"><div>
   <h1 id="headline">Simulador de composición de los órganos de gobierno</h1>
-  <p class="lede">III Jornada del Personal Nodocente · Taller «Representatividad nodocente y su ponderación electoral». Cambiá la cantidad de bancas por claustro y mirá en tiempo real la composición del Consejo Superior, de cada Consejo Directivo y de la Asamblea Universitaria que resulta, contra los límites del art. 53 de la Ley 24.521 y del Estatuto.</p>
+  <p class="credit">Desarrollado por <b>Daniel Garro López</b> para <b>Comunidad Nodocente UNCuyo</b>.</p>
+  </div><img class="logo" src="logo-comunidad-nodocente.jpg" alt="Comunidad Nodocente UNCuyo" width="120" height="120"></div>
+  <p class="lede">III Jornada del Personal Nodocente · Taller «Representatividad nodocente y su ponderación electoral». En «Tu propuesta» cambiá la cantidad de bancas por claustro y mirá en tiempo real la composición del Consejo Superior, de cada Consejo Directivo y de la Asamblea Universitaria que resulta, contra los límites del art. 53 de la Ley 24.521 y del Estatuto.</p>
   <div class="presets" id="presets" role="group" aria-label="Escenarios"></div>
   <p class="pnote" id="pnote"></p>
 </div></header>
@@ -144,8 +157,8 @@ details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;alig
   <div>
     <h2>Qué hay que reformar para este escenario</h2>
     <ol class="arts" id="arts"></ol>
-    <h3 style="margin-top:28px">Guardar o compartir un escenario</h3>
-    <p class="small">Copiá la configuración y pegala en otra sesión para recuperarla.</p>
+    <h3 style="margin-top:28px">Guardar o compartir tu propuesta</h3>
+    <p class="small">Copiá la configuración y compartila. Quien la pegue acá la verá cargada en «Tu propuesta».</p>
     <button class="chip" id="copy">Copiar configuración</button> <span class="small" id="copied" aria-live="polite"></span>
     <details><summary>Pegar una configuración</summary><textarea id="paste" aria-label="Configuración en JSON"></textarea><button class="chip" id="apply">Aplicar</button> <span class="small" id="perr" aria-live="polite"></span></details>
   </div>
@@ -158,8 +171,9 @@ details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;alig
     <li>Docentes para el 50 % del art. 53 inc. a): profesores y auxiliares electos; rector/a y decanos/as se computan como docentes en la «lectura aplicada». El CS vigente sólo cumple el 50 % con esa lectura (29/45), así que es la que el Ministerio viene aceptando; la «lectura estricta» se muestra como margen de seguridad.</li>
     <li>«Otros sin calidad docente universitaria» representa, por ejemplo, docentes de los colegios preuniversitarios: la Res. ME 419/2014 observó la reforma de 2013 porque «los docentes preuniversitarios no integran el claustro docente universitario». Se cuentan en el total, nunca como docentes.</li>
     <li>Peso en la elección de rector/a ≈ participación del claustro en la Asamblea (art. 21). El ponderador nodocente por unidad académica sigue la fórmula del Documento Base, con el Rectorado como sección electoral adicional (como en la presentación del reglamento de 2013): bancas en el CD + bancas en el CS ÷ (facultades + 1). Verificar contra la Ord. 64/2018-CS antes de citarlo.</li>
-    <li>Los escenarios «Ord. 1/2014» y «2013 depurada» parten del Anexo I de la Ordenanza 1/2014-AU. En el CD, la ordenanza agrupa titulares, asociados y adjuntos en 6 bancas; el simulador las carga en la primera fila.</li>
+    <li>El escenario «Asamblea 2013» reproduce el Anexo I de la Ordenanza 1/2014-AU. En el CD, la ordenanza agrupa titulares, asociados y adjuntos en 6 bancas; el simulador las carga en la primera fila.</li>
   </ul>
+  <p class="credit">© 2026 Daniel Garro López · Comunidad Nodocente UNCuyo. Los cálculos son una herramienta de análisis y no reemplazan el texto del Estatuto ni de la normativa citada.</p>
 </div></footer>
 
 <script>
@@ -170,12 +184,12 @@ const CSF=[['N','Facultades',1,20,'aut','Define decanos/as y bancas por facultad
 const CDF=[['tit','Prof. titulares y asociados',0,12,'prof'],['adj','Prof. adjuntos',0,12,'prof'],['aux','Docentes auxiliares',0,12,'aux'],['est','Estudiantes',0,12,'est'],['egr','Egresados/as',0,12,'egr'],['paa','Nodocentes',0,12,'paa'],['otr','Otros sin calidad docente',0,6,'otr']];
 const BASE={cs:{N:12,ua:0,prof:1,est:1,aux:4,egr:3,paa:1,otr:0},cd:{tit:4,adj:2,aux:1,est:3,egr:2,paa:1,otr:0}};
 const P=[
- ['vigente','Vigente',BASE,'Estatuto actual: 1 banca nodocente sobre 45 en el CS y 1 sobre 14 en cada CD.'],
- ['coalicion','Coalición con auxiliares',{cs:{...BASE.cs,aux:6,paa:3},cd:{...BASE.cd,aux:2,paa:2}},'Crece la representación de dos claustros subrepresentados a la vez: +2 auxiliares y +2 nodocentes en el CS, +1 y +1 en cada CD. El CD cumple el 50 % aun en la lectura estricta.'],
- ['ord-1-2014','Ord. 1/2014 (observada)',{cs:{N:11,ua:2,prof:1,est:1,aux:5,egr:4,paa:3,otr:2},cd:{tit:6,adj:0,aux:3,est:5,egr:2,paa:2,otr:0}},'Texto aprobado por la Asamblea (Ord. 1/2014-AU, sesiones del 28/11 y 3/12/2013), con la estructura de entonces: 11 facultades + ICB y Balseiro. CS: 3 nodocentes, 5 auxiliares, 4 egresados y 2 profesores secundarios (52 bancas). CD: 6 profesores (titulares, asociados y adjuntos), 3 auxiliares, 5 estudiantes, 2 egresados, 2 nodocentes (19). Las facultades con escuela primaria sumaban 1 representante «como parte del claustro docente»: probalo con +1 en «Otros» del CD. La Res. ME 419/2014 observó los arts. 14 y 29 enteros.'],
- ['2013-depurada','2013 depurada',{cs:{...BASE.cs,aux:5,egr:4,paa:3},cd:{tit:4,adj:2,aux:3,est:5,egr:2,paa:2,otr:0}},'Lo que la Asamblea ya votó por dos tercios en 2013, sin los representantes preuniversitarios y con la estructura actual. Nadie pierde bancas. Ojo: el CD (19) sólo llega al 50 % si el decano/a cuenta como docente.'],
+ ['vigente','Vigente',BASE,'Estatuto actual: 1 banca nodocente sobre 45 en el CS y 1 sobre 14 en cada CD. Para cambiar bancas, pasá a «Tu propuesta».'],
+ ['ord-1-2014','Asamblea 2013 (Ord. 1/2014)',{cs:{N:11,ua:2,prof:1,est:1,aux:5,egr:4,paa:3,otr:2},cd:{tit:6,adj:0,aux:3,est:5,egr:2,paa:2,otr:0}},'Texto aprobado por la Asamblea Universitaria (Ord. 1/2014-AU, sesiones del 28/11 y 3/12/2013), con la estructura de entonces: 11 facultades + ICB y Balseiro. CS: 3 nodocentes, 5 auxiliares, 4 egresados y 2 profesores secundarios (52 bancas). CD: 6 profesores (titulares, asociados y adjuntos), 3 auxiliares, 5 estudiantes, 2 egresados, 2 nodocentes (19); las facultades con escuela primaria sumaban 1 representante «como parte del claustro docente». La Res. ME 419/2014 observó los arts. 14 y 29 enteros por la inclusión de los docentes preuniversitarios, y con ellos cayeron también las bancas nodocentes.'],
+ ['propuesta','Tu propuesta',null,'Tu propuesta parte de la composición vigente. Sumá o restá bancas por claustro y mirá el resultado en tiempo real; las diferencias se miden contra el Estatuto vigente. Queda guardada en este navegador.']
 ];
-let S=JSON.parse(JSON.stringify(BASE)),auth=true,cur='vigente';
+const clone=o=>JSON.parse(JSON.stringify(o));
+let PROP=clone(BASE),S=clone(BASE),auth=true,cur='vigente';
 const $=id=>document.getElementById(id);
 const pct=(a,b)=>b?(100*a/b).toLocaleString('es-AR',{minimumFractionDigits:1,maximumFractionDigits:1})+' %':'—';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -205,16 +219,18 @@ function les(g){const n=tot(g),doc=g.prof+g.aux+(auth?g.aut:0),str=g.prof+g.aux,
   if(g.otr)out.push(['warn',`${g.otr} banca${g.otr>1?'s':''} sin calidad docente universitaria: no suman al 50 % (Res. ME 419/2014).`]);
   return out}
 const li=a=>a.map(([c,t])=>`<li class="${c}">${esc(t)}</li>`).join('');
-function stepper(host,F,obj,key){host.innerHTML=F.map(([k,l,mn,mx,g,h])=>`<div class="row"><label for="${key}-${k}"><span class="sw" style="background:${G[g][1]}"></span><span>${l}${h?`<br><span class="hint">${h}</span>`:''}</span></label><div class="st"><button data-k="${k}" data-d="-1" aria-label="Restar ${l}">−</button><output id="${key}-${k}">${obj[k]}</output><button data-k="${k}" data-d="1" aria-label="Sumar ${l}">+</button></div></div>`).join('')+(key==='cs'?'<label class="toggle"><input type="checkbox" id="auth" '+(auth?'checked':'')+'> Computar rector/a y decanos/as como docentes</label>':'');
-  host.querySelectorAll('.st button').forEach(b=>b.onclick=()=>{const f=F.find(x=>x[0]===b.dataset.k);obj[f[0]]=Math.min(f[3],Math.max(f[2],obj[f[0]]+ +b.dataset.d));cur='';render()});
+function stepper(host,F,obj,key){const ro=cur!=='propuesta';host.innerHTML=(ro?`<p class="lock">Escenario de referencia: no se edita. <button class="chip" data-go="1">Editar en «Tu propuesta»</button></p>`:`<p class="lock"><button class="chip" data-reset="1">Volver a la composición vigente</button></p>`)+F.map(([k,l,mn,mx,g,h])=>`<div class="row"><label for="${key}-${k}"><span class="sw" style="background:${G[g][1]}"></span><span>${l}${h?`<br><span class="hint">${h}</span>`:''}</span></label><div class="st"><button data-k="${k}" data-d="-1" ${ro?"disabled":""} aria-label="Restar ${l}">−</button><output id="${key}-${k}">${obj[k]}</output><button data-k="${k}" data-d="1" ${ro?"disabled":""} aria-label="Sumar ${l}">+</button></div></div>`).join('')+(key==='cs'?'<label class="toggle"><input type="checkbox" id="auth" '+(auth?'checked':'')+'> Computar rector/a y decanos/as como docentes</label>':'');
+  host.querySelectorAll('.st button').forEach(b=>b.onclick=()=>{const f=F.find(x=>x[0]===b.dataset.k);obj[f[0]]=Math.min(f[3],Math.max(f[2],obj[f[0]]+ +b.dataset.d));render()});
+  const g=host.querySelector('[data-go]');if(g)g.onclick=()=>load('propuesta');
+  const r=host.querySelector('[data-reset]');if(r)r.onclick=()=>{PROP=clone(BASE);S=PROP;render()};
   const a=host.querySelector('#auth');if(a)a.onchange=()=>{auth=a.checked;render()}}
 function kp(host,arr){host.innerHTML=arr.map(([l,v,big])=>`<div class="kpi"><span>${l}</span>${big?`<div class="big">${v}</div>`:`<b>${v}</b>`}</div>`).join('')}
 function render(){
   const s=S.cs,d=S.cd,cs=csG(s),cd=cdG(d),au=auG(s,d),bcs=csG(BASE.cs),bcd=cdG(BASE.cd),bau=auG(BASE.cs,BASE.cd);
   const ncs=tot(cs),ncd=tot(cd),nau=tot(au);
-  $('presets').innerHTML=P.map(p=>`<button class="chip" data-p="${p[0]}" aria-pressed="${cur===p[0]}">${p[1]}</button>`).join('')+(cur?'':'<button class="chip" aria-pressed="true">Personalizado</button>');
+  $('presets').innerHTML=P.map(p=>`<button class="chip" data-p="${p[0]}" aria-pressed="${cur===p[0]}">${p[1]}</button>`).join('');
   $('presets').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>load(b.dataset.p));
-  const pr=P.find(p=>p[0]===cur);$('pnote').textContent=pr?pr[3]:'Escenario personalizado. Las diferencias se miden contra el Estatuto vigente.';
+  const pr=P.find(p=>p[0]===cur);$('pnote').textContent=pr?pr[3]:'';
   $('headline').textContent=`Nodocentes: ${s.paa} de ${ncs} bancas en el Consejo Superior (${pct(s.paa,ncs)}) y ${d.paa} de ${ncd} en cada Consejo Directivo (${pct(d.paa,ncd)})`;
   stepper($('ctlCS'),CSF,s,'cs');stepper($('ctlCD'),CDF,d,'cd');
   const pond=d.paa+s.paa/(s.N+1),pond0=1+1/13;
@@ -234,7 +250,7 @@ function render(){
   if(s.paa>s.N+1)cc.push(['warn','Más bancas nodocentes que secciones electorales (facultades + Rectorado): revisar el reparto territorial.']);
   $('chkCS').innerHTML=li(cc);$('chkCD').innerHTML=li(les(cd));
   bench(s.paa,ncs);arts(s,d);
-  try{localStorage.setItem('simUNC',JSON.stringify({S,auth,cur}))}catch(e){}
+  try{localStorage.setItem('simUNC2',JSON.stringify({PROP,auth,cur}))}catch(e){}
 }
 const B=[['Alto Uruguay',0],['Buenos Aires',0],['Cuyo',2.2],['De las Artes',2.3],['Sur',2.5],['La Plata',2.8],['Tucumán',3.1],['Córdoba',3.4],['La Pampa',3.8],['Catamarca',4],['Formosa',4],['Salta',4],['Jujuy',4.2],['General San Martín',4.4],['Lomas de Zamora',4.5],['Mar del Plata',4.5],['Tres de Febrero',4.5],['Patagonia S. J. Bosco',5],['Lanús',5],['Nordeste',5],['Rosario',5],['Chaco Austral',5.3],['Del Oeste',5.3],['Santiago del Estero',5.3],['La Matanza',5.6],['Arturo Jauretche',5.9],['Entre Ríos',6.1],['Litoral',6.1],['Chilecito',6.3],['Pedagógica Nacional',6.3],['Scalabrini Ortiz',6.3],['Tierra del Fuego',6.9],['Noroeste',7.1],['Rafaela',7.1],['Centro',7.5],['Río Cuarto',7.7],['La Rioja',8.2],['Tecnológica',8.2],['Moreno',8.3],['San Antonio de Areco',8.3],['General Sarmiento',9.4],['Hurlingham',9.5],['Luján',9.5],['San Luis',9.8],['Comechingones',10],['San Juan',10.8],['Avellaneda',11.1],['Villa Mercedes',11.1],['Guillermo Brown',12.5],['Quilmes',12.5],['Villa María',12.5],['Patagonia Austral',14.3],['Río Negro',15.3],['José C. Paz',15.8],['Misiones',18.2],['Comahue',20]];
 function bench(p,n){const me=100*p/n,avg=B.reduce((a,b)=>a+b[1],0)/B.length;
@@ -250,11 +266,13 @@ function arts(s,d){const o=[],b=BASE;
   if(s.otr||d.otr)o.push('<b>Riesgo de observación</b> — bancas sin calidad docente universitaria: es exactamente lo que observó la Res. ME 419/2014. Si se incluyen, deben ir en artículos separados y sin computarse como docentes.');
   if(o.length)o.push('<b>Reglamento electoral y Manual de procedimientos</b> — recalcular ponderadores (CS, art. 20 inc. 12: dos tercios del total del cuerpo).','<b>Estrategia</b> — cada cambio en una votación separable: en 2013 las bancas nodocentes cayeron junto con los artículos observados.');
   $('arts').innerHTML=o.length?o.map(x=>`<li>${x}</li>`).join(''):'<li>Ninguno: es la composición vigente.</li>'}
-function load(k){const p=P.find(x=>x[0]===k);if(!p)return;S=JSON.parse(JSON.stringify(p[2]));cur=k;try{history.replaceState(null,'','#'+k)}catch(e){}render()}
+function load(k){const p=P.find(x=>x[0]===k);if(!p)return;cur=k;S=k==='propuesta'?PROP:clone(p[2]);try{history.replaceState(null,'','#'+k)}catch(e){}render()}
 $('copy').onclick=async()=>{const t=JSON.stringify({cs:S.cs,cd:S.cd});try{await navigator.clipboard.writeText(t);$('copied').textContent='Copiada.'}catch(e){$('paste').value=t;$('paste').closest('details').open=true;$('copied').textContent='No se pudo copiar: quedó en el cuadro de abajo.'}};
-$('apply').onclick=()=>{try{const j=JSON.parse($('paste').value);if(!j.cs||!j.cd)throw 0;const cl=(o,F)=>{const r={};F.forEach(([k,,mn,mx])=>{const v=parseInt(j[o][k],10);r[k]=Number.isFinite(v)?Math.min(mx,Math.max(mn,v)):(o==='cs'?BASE.cs[k]:BASE.cd[k])});return r};S={cs:cl('cs',CSF),cd:cl('cd',CDF)};cur='';$('perr').textContent='';render()}catch(e){$('perr').textContent='La configuración no es válida.'}};
+$('apply').onclick=()=>{try{const j=JSON.parse($('paste').value);if(!j.cs||!j.cd)throw 0;const cl=(o,F)=>{const r={};F.forEach(([k,,mn,mx])=>{const v=parseInt(j[o][k],10);r[k]=Number.isFinite(v)?Math.min(mx,Math.max(mn,v)):(o==='cs'?BASE.cs[k]:BASE.cd[k])});return r};PROP={cs:cl('cs',CSF),cd:cl('cd',CDF)};$('perr').textContent='';load('propuesta')}catch(e){$('perr').textContent='La configuración no es válida.'}};
 const h=location.hash.slice(1);
-if(P.some(p=>p[0]===h))load(h);else{try{const m=JSON.parse(localStorage.getItem('simUNC')||'null');if(m&&m.S&&m.S.cs&&m.S.cd){S={cs:{...BASE.cs,...m.S.cs},cd:{...BASE.cd,...m.S.cd}};auth=m.auth!==false;cur=m.cur||''}}catch(e){}render()}
+let saved=null;try{saved=JSON.parse(localStorage.getItem('simUNC2')||'null')}catch(e){}
+if(saved&&saved.PROP&&saved.PROP.cs&&saved.PROP.cd){PROP={cs:{...BASE.cs,...saved.PROP.cs},cd:{...BASE.cd,...saved.PROP.cd}};auth=saved.auth!==false}
+load(P.some(p=>p[0]===h)?h:(saved&&P.some(p=>p[0]===saved.cur)?saved.cur:'vigente'));
 addEventListener('hashchange',()=>load(location.hash.slice(1)));
 }
 </script>
