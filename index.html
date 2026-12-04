@@ -36,6 +36,7 @@ button{font:inherit;color:inherit}
 .chip:focus-visible,.st button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--c-prof);outline-offset:2px}
 .hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(16px,3vw,40px);align-items:start}
 .logo{display:block;width:120px;height:120px;border-radius:14px;background:#fff;padding:6px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.sub{font-family:Spectral,Georgia,serif;font-weight:500;font-size:clamp(19px,2vw,24px);line-height:1.25;margin:12px 0 0;text-wrap:balance}
 .credit{margin:10px 0 0;font-size:15px}
 .credit a{color:inherit}
 .chip:disabled,.st button:disabled{opacity:.35;cursor:not-allowed}
@@ -96,10 +97,11 @@ details{margin-top:10px}summary{cursor:pointer;min-height:44px;display:flex;alig
 <body>
 <header class="band"><div class="wrap">
   <div class="hd"><div>
-  <h1 id="headline">Simulador de composición de los órganos de gobierno</h1>
+  <h1>Representatividad nodocente en los órganos de gobierno de la UNCUYO</h1>
+  <p class="sub" id="headline"></p>
   <p class="credit">Desarrollado por <b>Daniel Garro López</b> para <b>Comunidad Nodocente UNCuyo</b>.</p>
   </div><img class="logo" src="logo-comunidad-nodocente.jpg" alt="Comunidad Nodocente UNCuyo" width="120" height="120"></div>
-  <p class="lede">III Jornada del Personal Nodocente · Taller «Representatividad nodocente y su ponderación electoral». En «Tu propuesta» cambiá la cantidad de bancas por claustro y mirá en tiempo real la composición del Consejo Superior, de cada Consejo Directivo y de la Asamblea Universitaria que resulta, contra los límites del art. 53 de la Ley 24.521 y del Estatuto.</p>
+  <p class="lede">III Jornada del Personal Nodocente de la UNCuyo · Taller «Hacia una mayor representatividad nodocente en los órganos de gobierno de la UNCUYO». En «Tu propuesta» cambiá la cantidad de bancas por claustro y mirá en tiempo real la composición del Consejo Superior, de cada Consejo Directivo y de la Asamblea Universitaria que resulta, contra los límites del art. 53 de la Ley 24.521 y del Estatuto.</p>
   <div class="presets" id="presets" role="group" aria-label="Escenarios"></div>
   <p class="pnote" id="pnote"></p>
 </div></header>
